@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, useTransform, useSpring, useMotionValue, AnimatePresence, useScroll } from 'framer-motion';
-import { 
-  BrainCircuit, Globe2, Zap, MonitorPlay, 
-  TrendingUp, Megaphone, Palette, 
+import {
+  BrainCircuit, Globe2, Zap, MonitorPlay,
+  TrendingUp, Megaphone, Palette,
   ArrowRight, ExternalLink, MousePointer2,
   Users, ShieldCheck, Database, Cpu, Fingerprint, Menu, X,
   Bot, Rocket, Sparkles, Code2, BarChart3, Layers, Leaf
@@ -160,19 +160,19 @@ const HelloBot = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => setIsWaving(false), 3500);
-    
+
     const handleMouseMove = (e) => {
       if (!botRef.current) return;
       const rect = botRef.current.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
-      
+
       const deltaX = e.clientX - centerX;
       const deltaY = e.clientY - centerY;
-      
-      setMousePos({ 
-        x: Math.max(Math.min(deltaX / 15, 25), -25), 
-        y: Math.max(Math.min(deltaY / 15, 20), -20) 
+
+      setMousePos({
+        x: Math.max(Math.min(deltaX / 15, 25), -25),
+        y: Math.max(Math.min(deltaY / 15, 20), -20)
       });
     };
 
@@ -186,19 +186,19 @@ const HelloBot = () => {
   return (
     <div ref={botRef} className="relative w-80 h-96 flex flex-col items-center justify-center scale-110">
       <div className="orbit-path w-[440px] h-[440px] border-blue-400/20"></div>
-      <motion.div 
-        animate={{ rotate: 360 }} 
+      <motion.div
+        animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         className="orbit-path w-[360px] h-[360px] border-blue-500/30 border-t-transparent"
       ></motion.div>
 
       <motion.div
-        animate={{ 
-          rotateY: mousePos.x, 
+        animate={{
+          rotateY: mousePos.x,
           rotateX: -mousePos.y,
           y: [0, -10, 0]
         }}
-        transition={{ 
+        transition={{
           rotateY: { type: "spring", stiffness: 100, damping: 20 },
           rotateX: { type: "spring", stiffness: 100, damping: 20 },
           y: { repeat: Infinity, duration: 4, ease: "easeInOut" }
@@ -207,18 +207,18 @@ const HelloBot = () => {
       >
         {/* Humanoid Eyebrows */}
         <div className="flex gap-12 mb-3 w-full justify-center">
-          <motion.div 
-            animate={{ 
-              rotate: mousePos.y > 0 ? -15 : 10, 
-              y: mousePos.y > 0 ? 5 : -5 
+          <motion.div
+            animate={{
+              rotate: mousePos.y > 0 ? -15 : 10,
+              y: mousePos.y > 0 ? 5 : -5
             }}
             transition={{ type: "spring", stiffness: 300 }}
             className="w-14 h-3 bg-slate-900 rounded-full origin-right"
           />
-          <motion.div 
-            animate={{ 
-              rotate: mousePos.y > 0 ? 15 : -10, 
-              y: mousePos.y > 0 ? 5 : -5 
+          <motion.div
+            animate={{
+              rotate: mousePos.y > 0 ? 15 : -10,
+              y: mousePos.y > 0 ? 5 : -5
             }}
             transition={{ type: "spring", stiffness: 300 }}
             className="w-14 h-3 bg-slate-900 rounded-full origin-left"
@@ -229,30 +229,30 @@ const HelloBot = () => {
         <div className="flex gap-10">
           {[0, 1].map((i) => (
             <div key={i} className="w-14 h-14 bg-slate-950 rounded-full flex items-center justify-center overflow-hidden border-2 border-white/10 shadow-inner">
-               <motion.div 
-                 animate={{ x: mousePos.x / 4, y: mousePos.y / 4 }}
-                 className="w-7 h-7 bg-cyan-400 rounded-full shadow-[0_0_20px_cyan]"
-               />
+              <motion.div
+                animate={{ x: mousePos.x / 4, y: mousePos.y / 4 }}
+                className="w-7 h-7 bg-cyan-400 rounded-full shadow-[0_0_20px_cyan]"
+              />
             </div>
           ))}
         </div>
-        
+
         {/* Dynamic Mouth - Animated Reaction */}
-        <motion.div 
-           animate={{ 
-             width: isWaving ? '40px' : (Math.abs(mousePos.x) > 15 ? '30px' : '50px'),
-             height: isWaving ? '20px' : (Math.abs(mousePos.y) > 10 ? '25px' : '8px'),
-             borderRadius: (isWaving || Math.abs(mousePos.y) > 10) ? '50%' : '40px',
-             y: mousePos.y / 2 + 10,
-             scale: Math.abs(mousePos.x) > 20 ? 1.2 : 1
-           }}
-           transition={{ type: "spring", stiffness: 200, damping: 15 }}
-           className="bg-slate-900 mt-6 shadow-inner flex items-center justify-center overflow-hidden"
+        <motion.div
+          animate={{
+            width: isWaving ? '40px' : (Math.abs(mousePos.x) > 15 ? '30px' : '50px'),
+            height: isWaving ? '20px' : (Math.abs(mousePos.y) > 10 ? '25px' : '8px'),
+            borderRadius: (isWaving || Math.abs(mousePos.y) > 10) ? '50%' : '40px',
+            y: mousePos.y / 2 + 10,
+            scale: Math.abs(mousePos.x) > 20 ? 1.2 : 1
+          }}
+          transition={{ type: "spring", stiffness: 200, damping: 15 }}
+          className="bg-slate-900 mt-6 shadow-inner flex items-center justify-center overflow-hidden"
         >
-           <motion.div 
-             animate={{ opacity: isWaving ? 1 : 0 }}
-             className="w-full h-1 bg-blue-400/30 blur-sm"
-           />
+          <motion.div
+            animate={{ opacity: isWaving ? 1 : 0 }}
+            className="w-full h-1 bg-blue-400/30 blur-sm"
+          />
         </motion.div>
 
         <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent pointer-events-none rounded-[3rem]"></div>
@@ -277,7 +277,7 @@ const HelloBot = () => {
         )}
       </AnimatePresence>
 
-      <motion.div 
+      <motion.div
         animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.4, 0.2] }}
         transition={{ repeat: Infinity, duration: 4 }}
         className="absolute w-60 h-60 bg-blue-400 blur-[100px] -z-10 rounded-full"
@@ -323,14 +323,14 @@ const Navbar = () => {
   }, []);
 
   return (
-    <motion.nav 
+    <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed w-full z-50 transition-all duration-700 ${isScrolled ? 'bg-white/90 backdrop-blur-2xl py-4 border-b border-blue-100 shadow-xl' : 'bg-transparent py-8'}`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
         <div className="flex items-center gap-4 group cursor-pointer">
-          <motion.div 
+          <motion.div
             whileHover={{ rotate: 360, scale: 1.15 }}
             transition={{ duration: 0.8, ease: "anticipate" }}
             className="w-14 h-14 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl flex items-center justify-center text-white shadow-2xl shadow-blue-500/50"
@@ -362,31 +362,32 @@ const HeroSection = () => {
     <section id="home" className="relative pt-48 pb-40 overflow-hidden">
       <FallingLeaves />
       <div className="absolute top-0 right-0 w-2/3 h-full opacity-30 -z-10 bg-gradient-to-b from-blue-200/40 to-transparent"></div>
-      
+
       <div className="max-w-7xl mx-auto px-6 relative z-30 grid lg:grid-cols-2 gap-20 items-center">
         <motion.div
           initial={{ opacity: 0, x: -100 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
-          <motion.div 
+          <motion.div
             whileHover={{ scale: 1.05, x: 10 }}
             className="inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-blue-700 text-white font-black text-xs mb-10 shadow-lg shadow-blue-600/30 uppercase tracking-[0.2em]"
           >
             <Sparkles size={16} /> Build smarter business with ai
           </motion.div>
-          
+
           <h1 className="text-7xl md:text-[8.5rem] font-black tracking-tight text-slate-900 mb-10 leading-[0.88] pr-12 overflow-visible">
             <span className="block hover:translate-x-6 hover:text-blue-600 transition-all duration-500 cursor-default py-2">Your Smartest</span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 via-blue-500 to-cyan-500 drop-shadow-sm hover:skew-x-3 transition-all block py-2 whitespace-nowrap pr-4">Digital Growth </span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 via-blue-500 to-cyan-500 drop-shadow-sm hover:skew-x-3 transition-all block py-1 pb-4 text-6xl md:text-[7rem] whitespace-nowrap pr-4">Digital</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 via-blue-500 to-cyan-500 drop-shadow-sm hover:skew-x-3 transition-all block py-2 whitespace-nowrap pr-4">Growth </span>
             {/* Added padding-right (pr-20) and a subtle margin adjustment to ensure "Partner" isn't clipped */}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-indigo-600 block py-2 pr-20 -mr-10">Partner.</span>
           </h1>
-          
+
           <p className="text-2xl text-slate-600 max-w-xl mb-14 font-medium leading-relaxed border-l-8 border-blue-600 pl-10">
             Harness the predictive power of AI to outpace the competition. We don't just build sites; we build high-performance robotic growth systems.
           </p>
-          
+
           <div className="flex flex-wrap gap-8">
             <MagneticButton>
               <button className="px-12 py-6 bg-blue-600 text-white rounded-3xl font-black shadow-3xl shadow-blue-600/50 hover:bg-blue-700 transition-all flex items-center gap-4 text-xl overflow-hidden group">
@@ -401,7 +402,7 @@ const HeroSection = () => {
           </div>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
@@ -410,19 +411,19 @@ const HeroSection = () => {
           <HelloBot />
 
           <motion.div drag dragConstraints={{ top: -200, left: -200, right: 200, bottom: 200 }} className="absolute top-10 right-0 glass-card p-8 rounded-[3rem] flex items-center gap-6 cursor-move z-40 border-2 border-blue-200 hover:border-blue-500 shadow-2xl">
-             <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-xl"><TrendingUp size={32}/></div>
-             <div>
-                <p className="text-sm font-black text-slate-400 uppercase tracking-widest">Efficiency</p>
-                <p className="text-4xl font-black text-slate-900">+450%</p>
-             </div>
+            <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-xl"><TrendingUp size={32} /></div>
+            <div>
+              <p className="text-sm font-black text-slate-400 uppercase tracking-widest">Efficiency</p>
+              <p className="text-4xl font-black text-slate-900">+450%</p>
+            </div>
           </motion.div>
 
           <motion.div drag dragConstraints={{ top: -200, left: -200, right: 200, bottom: 200 }} className="absolute bottom-10 left-0 glass-card p-8 rounded-[3rem] flex items-center gap-6 cursor-move z-40 border-2 border-indigo-200 hover:border-indigo-500 shadow-2xl">
-             <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl"><Cpu size={32}/></div>
-             <div>
-                <p className="text-sm font-black text-slate-400 uppercase tracking-widest">Processing</p>
-                <p className="text-4xl font-black text-slate-900">Quantum</p>
-             </div>
+            <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl"><Cpu size={32} /></div>
+            <div>
+              <p className="text-sm font-black text-slate-400 uppercase tracking-widest">Processing</p>
+              <p className="text-4xl font-black text-slate-900">Quantum</p>
+            </div>
           </motion.div>
         </motion.div>
       </div>
@@ -460,7 +461,7 @@ const ServiceCard = ({ icon: Icon, title, desc, delay }) => {
       <h3 className="text-5xl font-black mb-8 text-slate-900 group-hover:text-blue-600 transition-colors tracking-tighter">{title}</h3>
       <p className="text-slate-500 leading-relaxed font-bold text-xl mb-12">{desc}</p>
       <div className="flex items-center gap-4 text-blue-600 font-black text-2xl group-hover:translate-x-6 transition-all">
-         Deploy System <ArrowRight size={28} />
+        Deploy System <ArrowRight size={28} />
       </div>
     </motion.div>
   );
@@ -478,19 +479,19 @@ const InteractiveShowcase = () => {
     <section className="py-52 bg-slate-950 overflow-hidden relative">
       <div className="absolute inset-0 bg-blue-900/10 pointer-events-none"></div>
       <div className="max-w-7xl mx-auto px-6 mb-40 text-center relative z-10">
-         <motion.h2 
-           initial={{ opacity: 0, y: 50 }}
-           whileInView={{ opacity: 1, y: 0 }}
-           className="text-8xl font-black text-white mb-10 tracking-tighter"
-         >
-           Future <span className="text-blue-500">Manifested.</span>
-         </motion.h2>
-         <p className="text-slate-400 text-3xl font-bold max-w-3xl mx-auto leading-relaxed">Explore the projects that are redefining the boundaries of digital possibility through quantum-grade design.</p>
+        <motion.h2
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="text-8xl font-black text-white mb-10 tracking-tighter"
+        >
+          Future <span className="text-blue-500">Manifested.</span>
+        </motion.h2>
+        <p className="text-slate-400 text-3xl font-bold max-w-3xl mx-auto leading-relaxed">Explore the projects that are redefining the boundaries of digital possibility through quantum-grade design.</p>
       </div>
-      
+
       <div className="flex gap-16 animate-scroll px-10">
         {[...images, ...images].map((img, i) => (
-          <motion.div 
+          <motion.div
             key={i}
             whileHover={{ scale: 1.05, y: -30, rotate: 2 }}
             className="w-[700px] h-[550px] flex-shrink-0 relative rounded-[5rem] overflow-hidden group shadow-[0_40px_100px_-20px_rgba(37,99,235,0.4)]"
@@ -498,9 +499,9 @@ const InteractiveShowcase = () => {
             <img src={img.url} className="absolute inset-0 w-full h-full object-cover group-hover:scale-125 transition-transform duration-[3s]" alt={img.title} />
             <div className="absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-900/20 to-transparent"></div>
             <div className="absolute inset-0 p-20 flex flex-col justify-end">
-               <span className="text-blue-400 font-black tracking-[0.5em] text-lg mb-6 uppercase">{img.tag}</span>
-               <h3 className="text-7xl font-black text-white mb-10 translate-y-6 group-hover:translate-y-0 transition-transform duration-700">{img.title}</h3>
-               <button className="bg-white text-slate-950 w-fit px-14 py-5 rounded-3xl font-black text-xl opacity-0 group-hover:opacity-100 transition-all delay-100 translate-y-10 group-hover:translate-y-0">Launch Simulation</button>
+              <span className="text-blue-400 font-black tracking-[0.5em] text-lg mb-6 uppercase">{img.tag}</span>
+              <h3 className="text-7xl font-black text-white mb-10 translate-y-6 group-hover:translate-y-0 transition-transform duration-700">{img.title}</h3>
+              <button className="bg-white text-slate-950 w-fit px-14 py-5 rounded-3xl font-black text-xl opacity-0 group-hover:opacity-100 transition-all delay-100 translate-y-10 group-hover:translate-y-0">Launch Simulation</button>
             </div>
             <div className="shine-effect"></div>
           </motion.div>
@@ -511,102 +512,102 @@ const InteractiveShowcase = () => {
 };
 
 const EcosystemSection = () => {
-   return (
-      <section className="py-52 relative">
-         <div className="cyber-grid"></div>
-         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-40 items-center">
-            <div className="relative">
-               <motion.div 
-                 animate={{ rotate: -360 }}
-                 transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
-                 className="absolute -inset-16 border-4 border-dashed border-blue-200 rounded-full"
-               ></motion.div>
-               
-               <div className="grid grid-cols-2 gap-10 relative z-10">
-                  {[
-                    { icon: ShieldCheck, label: "Vault", color: "blue" },
-                    { icon: Rocket, label: "Boost", color: "orange" },
-                    { icon: Zap, label: "Core", color: "cyan" },
-                    { icon: Fingerprint, label: "Auth", color: "purple" }
-                  ].map((item, i) => (
-                    <motion.div
-                      key={i}
-                      whileHover={{ scale: 1.15, rotate: i % 2 === 0 ? 8 : -8 }}
-                      className="glass-card p-14 rounded-[5rem] flex flex-col items-center gap-8 border-2 border-white/50"
-                    >
-                       <div className={`w-28 h-28 rounded-[2.5rem] bg-${item.color}-600 flex items-center justify-center text-white shadow-2xl`}>
-                          <item.icon size={56} />
-                       </div>
-                       <span className="text-3xl font-black text-slate-900 tracking-tighter">{item.label}</span>
-                    </motion.div>
-                  ))}
-               </div>
-            </div>
+  return (
+    <section className="py-52 relative">
+      <div className="cyber-grid"></div>
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-40 items-center">
+        <div className="relative">
+          <motion.div
+            animate={{ rotate: -360 }}
+            transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
+            className="absolute -inset-16 border-4 border-dashed border-blue-200 rounded-full"
+          ></motion.div>
 
-            <div>
-               <h2 className="text-8xl font-black text-slate-900 mb-12 leading-tight tracking-tighter">
-                  Autonomous <br/> <span className="text-blue-600">Growth Engine.</span>
-               </h2>
-               <p className="text-3xl text-slate-500 font-bold mb-16 leading-relaxed">
-                  We integrate advanced robotic algorithms into your sales funnel, creating a self-sustaining ecosystem that optimizes performance in real-time.
-               </p>
-               <div className="space-y-10 mb-20">
-                  {["Neural-Link Automation", "Synthetic Brand Voices", "Quantum Analytics Dashboard"].map((t, i) => (
-                    <motion.div 
-                      key={i} 
-                      whileHover={{ x: 30, backgroundColor: "rgba(255,255,255,1)" }}
-                      className="flex items-center gap-8 p-8 rounded-[3rem] transition-all cursor-default border-2 border-transparent hover:border-blue-100"
-                    >
-                       <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600"><Zap size={32}/></div>
-                       <span className="text-3xl font-black text-slate-800 tracking-tight">{t}</span>
-                    </motion.div>
-                  ))}
-               </div>
-               <MagneticButton>
-                  <button className="text-3xl font-black text-blue-600 flex items-center gap-6 group">
-                    View Technical Roadmap <ArrowRight size={32} className="group-hover:translate-x-6 transition-transform" />
-                  </button>
-               </MagneticButton>
-            </div>
-         </div>
-      </section>
-   )
+          <div className="grid grid-cols-2 gap-10 relative z-10">
+            {[
+              { icon: ShieldCheck, label: "Vault", color: "blue" },
+              { icon: Rocket, label: "Boost", color: "orange" },
+              { icon: Zap, label: "Core", color: "cyan" },
+              { icon: Fingerprint, label: "Auth", color: "purple" }
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ scale: 1.15, rotate: i % 2 === 0 ? 8 : -8 }}
+                className="glass-card p-14 rounded-[5rem] flex flex-col items-center gap-8 border-2 border-white/50"
+              >
+                <div className={`w-28 h-28 rounded-[2.5rem] bg-${item.color}-600 flex items-center justify-center text-white shadow-2xl`}>
+                  <item.icon size={56} />
+                </div>
+                <span className="text-3xl font-black text-slate-900 tracking-tighter">{item.label}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 className="text-8xl font-black text-slate-900 mb-12 leading-tight tracking-tighter">
+            Autonomous <br /> <span className="text-blue-600">Growth Engine.</span>
+          </h2>
+          <p className="text-3xl text-slate-500 font-bold mb-16 leading-relaxed">
+            We integrate advanced robotic algorithms into your sales funnel, creating a self-sustaining ecosystem that optimizes performance in real-time.
+          </p>
+          <div className="space-y-10 mb-20">
+            {["Neural-Link Automation", "Synthetic Brand Voices", "Quantum Analytics Dashboard"].map((t, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ x: 30, backgroundColor: "rgba(255,255,255,1)" }}
+                className="flex items-center gap-8 p-8 rounded-[3rem] transition-all cursor-default border-2 border-transparent hover:border-blue-100"
+              >
+                <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600"><Zap size={32} /></div>
+                <span className="text-3xl font-black text-slate-800 tracking-tight">{t}</span>
+              </motion.div>
+            ))}
+          </div>
+          <MagneticButton>
+            <button className="text-3xl font-black text-blue-600 flex items-center gap-6 group">
+              View Technical Roadmap <ArrowRight size={32} className="group-hover:translate-x-6 transition-transform" />
+            </button>
+          </MagneticButton>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 const Footer = () => (
   <footer className="bg-slate-950 py-40 rounded-t-[7rem] overflow-hidden relative">
-     <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-700 via-cyan-400 to-blue-700"></div>
-     <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-32 items-center mb-40">
-        <div className="flex flex-col gap-12">
-           <div className="flex items-center gap-6">
-              <div className="w-20 h-20 bg-blue-600 rounded-[2rem] flex items-center justify-center text-white shadow-3xl shadow-blue-500/30"><Bot size={44}/></div>
-              <span className="text-5xl font-black text-white tracking-tighter">DataBuddy</span>
-           </div>
-           <p className="text-slate-400 text-2xl font-bold leading-relaxed">Forging the future of human-AI collaboration for global enterprise through robotic precision.</p>
+    <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-700 via-cyan-400 to-blue-700"></div>
+    <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-32 items-center mb-40">
+      <div className="flex flex-col gap-12">
+        <div className="flex items-center gap-6">
+          <div className="w-20 h-20 bg-blue-600 rounded-[2rem] flex items-center justify-center text-white shadow-3xl shadow-blue-500/30"><Bot size={44} /></div>
+          <span className="text-5xl font-black text-white tracking-tighter">DataBuddy</span>
         </div>
-        <div className="flex flex-col gap-10">
-           <h4 className="text-blue-500 font-black tracking-[0.3em] uppercase text-lg">Navigation</h4>
-           <div className="grid grid-cols-2 gap-8 text-white text-2xl font-black">
-              <a href="#" className="hover:text-blue-400 transition-colors">Lab</a>
-              <a href="#" className="hover:text-blue-400 transition-colors">Manifesto</a>
-              <a href="#" className="hover:text-blue-400 transition-colors">Systems</a>
-              <a href="#" className="hover:text-blue-400 transition-colors">Network</a>
-           </div>
+        <p className="text-slate-400 text-2xl font-bold leading-relaxed">Forging the future of human-AI collaboration for global enterprise through robotic precision.</p>
+      </div>
+      <div className="flex flex-col gap-10">
+        <h4 className="text-blue-500 font-black tracking-[0.3em] uppercase text-lg">Navigation</h4>
+        <div className="grid grid-cols-2 gap-8 text-white text-2xl font-black">
+          <a href="#" className="hover:text-blue-400 transition-colors">Lab</a>
+          <a href="#" className="hover:text-blue-400 transition-colors">Manifesto</a>
+          <a href="#" className="hover:text-blue-400 transition-colors">Systems</a>
+          <a href="#" className="hover:text-blue-400 transition-colors">Network</a>
         </div>
-        <div className="flex flex-col gap-10">
-           <h4 className="text-blue-500 font-black tracking-[0.3em] uppercase text-lg">Sync Status</h4>
-           <div className="p-10 rounded-[4rem] bg-white/5 border border-white/10 flex items-center gap-8">
-              <div className="w-6 h-6 rounded-full bg-green-500 animate-pulse shadow-[0_0_20px_rgba(34,197,94,0.8)]"></div>
-              <span className="text-white font-black text-2xl uppercase tracking-tighter">Systems Operational</span>
-           </div>
+      </div>
+      <div className="flex flex-col gap-10">
+        <h4 className="text-blue-500 font-black tracking-[0.3em] uppercase text-lg">Sync Status</h4>
+        <div className="p-10 rounded-[4rem] bg-white/5 border border-white/10 flex items-center gap-8">
+          <div className="w-6 h-6 rounded-full bg-green-500 animate-pulse shadow-[0_0_20px_rgba(34,197,94,0.8)]"></div>
+          <span className="text-white font-black text-2xl uppercase tracking-tighter">Systems Operational</span>
         </div>
-     </div>
-     <div className="max-w-7xl mx-auto px-6 pt-20 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-12">
-        <p className="text-slate-600 font-black text-lg">© 2026 DATABUDDY GLOBAL PROTOCOL. ALL RIGHTS RESERVED.</p>
-        <div className="flex gap-12">
-           {['In', 'Tw', 'Ig'].map(s => <a key={s} href="#" className="w-16 h-16 rounded-[1.5rem] border border-white/10 flex items-center justify-center text-white hover:bg-blue-600 hover:border-blue-600 transition-all font-black text-2xl">{s}</a>)}
-        </div>
-     </div>
+      </div>
+    </div>
+    <div className="max-w-7xl mx-auto px-6 pt-20 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-12">
+      <p className="text-slate-600 font-black text-lg">© 2026 DATABUDDY GLOBAL PROTOCOL. ALL RIGHTS RESERVED.</p>
+      <div className="flex gap-12">
+        {['In', 'Tw', 'Ig'].map(s => <a key={s} href="#" className="w-16 h-16 rounded-[1.5rem] border border-white/10 flex items-center justify-center text-white hover:bg-blue-600 hover:border-blue-600 transition-all font-black text-2xl">{s}</a>)}
+      </div>
+    </div>
   </footer>
 );
 
@@ -619,57 +620,57 @@ export default function App() {
       <div className="min-h-screen selection:bg-blue-600 selection:text-white">
         <Navbar />
         <HeroSection />
-        
+
         <section id="services" className="py-52">
           <div className="max-w-7xl mx-auto px-6">
-             <div className="flex flex-col md:flex-row justify-between items-end gap-16 mb-40">
-                <div className="max-w-3xl">
-                   <h2 className="text-8xl font-black text-slate-900 mb-10 tracking-tighter">High-Yield <span className="text-blue-600">Solutions.</span></h2>
-                   <p className="text-3xl text-slate-500 font-bold leading-relaxed">We deploy bespoke digital armaments designed to capture market share and dominate global landscapes at infinite scale.</p>
-                </div>
-                <div className="flex gap-6">
-                   <div className="w-20 h-20 rounded-[2.5rem] glass-card flex items-center justify-center text-blue-600 hover:bg-white transition-all"><ArrowRight size={32} className="rotate-180" /></div>
-                   <div className="w-20 h-20 rounded-[2.5rem] bg-blue-600 flex items-center justify-center text-white shadow-2xl shadow-blue-500/40 hover:scale-110 transition-all"><ArrowRight size={32} /></div>
-                </div>
-             </div>
-             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-16">
-               <ServiceCard icon={MonitorPlay} title="AI Motion" desc="Hyper-realistic animations and synthetic video generation for viral market penetration." delay={0.1} />
-               <ServiceCard icon={Zap} title="Automation" desc="Fully autonomous business processes that eliminate all manual structural bottlenecks." delay={0.2} />
-               <ServiceCard icon={Code2} title="Titan Web" desc="Architecting high-frequency websites with proprietary atomic design principles." delay={0.3} />
-               <ServiceCard icon={TrendingUp} title="SEO Core" desc="Algorithmic dominance through deep-learning neural search optimization patterns." delay={0.4} />
-               <ServiceCard icon={Megaphone} title="Sync Ads" desc="Multi-channel advertising campaigns synced via real-time predictive AI." delay={0.5} />
-               <ServiceCard icon={Palette} title="Identity" desc="Brand systems that resonate with the collective digital consciousness." delay={0.6} />
-             </div>
+            <div className="flex flex-col md:flex-row justify-between items-end gap-16 mb-40">
+              <div className="max-w-3xl">
+                <h2 className="text-8xl font-black text-slate-900 mb-10 tracking-tighter">High-Yield <span className="text-blue-600">Solutions.</span></h2>
+                <p className="text-3xl text-slate-500 font-bold leading-relaxed">We deploy bespoke digital armaments designed to capture market share and dominate global landscapes at infinite scale.</p>
+              </div>
+              <div className="flex gap-6">
+                <div className="w-20 h-20 rounded-[2.5rem] glass-card flex items-center justify-center text-blue-600 hover:bg-white transition-all"><ArrowRight size={32} className="rotate-180" /></div>
+                <div className="w-20 h-20 rounded-[2.5rem] bg-blue-600 flex items-center justify-center text-white shadow-2xl shadow-blue-500/40 hover:scale-110 transition-all"><ArrowRight size={32} /></div>
+              </div>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-16">
+              <ServiceCard icon={MonitorPlay} title="AI Motion" desc="Hyper-realistic animations and synthetic video generation for viral market penetration." delay={0.1} />
+              <ServiceCard icon={Zap} title="Automation" desc="Fully autonomous business processes that eliminate all manual structural bottlenecks." delay={0.2} />
+              <ServiceCard icon={Code2} title="Titan Web" desc="Architecting high-frequency websites with proprietary atomic design principles." delay={0.3} />
+              <ServiceCard icon={TrendingUp} title="SEO Core" desc="Algorithmic dominance through deep-learning neural search optimization patterns." delay={0.4} />
+              <ServiceCard icon={Megaphone} title="Sync Ads" desc="Multi-channel advertising campaigns synced via real-time predictive AI." delay={0.5} />
+              <ServiceCard icon={Palette} title="Identity" desc="Brand systems that resonate with the collective digital consciousness." delay={0.6} />
+            </div>
           </div>
         </section>
 
         <InteractiveShowcase />
         <EcosystemSection />
-        
+
         <section id="contact" className="py-60 px-6">
-           <div className="max-w-7xl mx-auto glass-card rounded-[8rem] p-20 md:p-40 text-center relative overflow-hidden border-4 border-blue-50 shadow-3xl">
-              <div className="absolute inset-0 opacity-10 cyber-grid"></div>
-              <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
-                 <h2 className="text-8xl md:text-[10rem] font-black text-slate-900 mb-16 tracking-tighter leading-[0.8]">
-                   Begin Your <br/> <span className="text-blue-600">Ascension.</span>
-                 </h2>
-                 <p className="text-3xl text-slate-500 font-bold mb-24 max-w-3xl mx-auto leading-relaxed">
-                   Connection established. Our engineers are ready to upgrade your business infrastructure to the next generation of intelligence.
-                 </p>
-                 <div className="flex flex-wrap justify-center gap-12">
-                    <MagneticButton>
-                       <button className="px-20 py-10 bg-blue-600 text-white rounded-[3.5rem] font-black text-4xl shadow-3xl shadow-blue-600/50 hover:bg-blue-700 transition-all">
-                          Initiate Sync
-                       </button>
-                    </MagneticButton>
-                    <MagneticButton>
-                       <button className="px-20 py-10 glass-card text-slate-900 rounded-[3.5rem] font-black text-4xl hover:bg-slate-50 transition-all border-4 border-slate-100">
-                          Direct Feed
-                       </button>
-                    </MagneticButton>
-                 </div>
-              </motion.div>
-           </div>
+          <div className="max-w-7xl mx-auto glass-card rounded-[8rem] p-20 md:p-40 text-center relative overflow-hidden border-4 border-blue-50 shadow-3xl">
+            <div className="absolute inset-0 opacity-10 cyber-grid"></div>
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
+              <h2 className="text-8xl md:text-[10rem] font-black text-slate-900 mb-16 tracking-tighter leading-[0.8]">
+                Begin Your <br /> <span className="text-blue-600">Ascension.</span>
+              </h2>
+              <p className="text-3xl text-slate-500 font-bold mb-24 max-w-3xl mx-auto leading-relaxed">
+                Connection established. Our engineers are ready to upgrade your business infrastructure to the next generation of intelligence.
+              </p>
+              <div className="flex flex-wrap justify-center gap-12">
+                <MagneticButton>
+                  <button className="px-20 py-10 bg-blue-600 text-white rounded-[3.5rem] font-black text-4xl shadow-3xl shadow-blue-600/50 hover:bg-blue-700 transition-all">
+                    Initiate Sync
+                  </button>
+                </MagneticButton>
+                <MagneticButton>
+                  <button className="px-20 py-10 glass-card text-slate-900 rounded-[3.5rem] font-black text-4xl hover:bg-slate-50 transition-all border-4 border-slate-100">
+                    Direct Feed
+                  </button>
+                </MagneticButton>
+              </div>
+            </motion.div>
+          </div>
         </section>
 
         <Footer />
